@@ -1,0 +1,11 @@
+langgraph>=1.0,<2
+langgraph-checkpoint-sqlite>=3.0
+langchain>=1.0,<2
+langchain-google-genai>=4.0
+tavily-python
+streamlit
+pypdf
+beautifulsoup4
+requests
+python-dotenv
+pytest
