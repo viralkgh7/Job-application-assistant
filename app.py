@@ -1,4 +1,5 @@
 """One resume, one or many jobs. Each job is its own graph run that pauses for your review."""
+import hmac
 import io
 import re
 import uuid
@@ -14,6 +15,26 @@ from src.tools.scraper import fetch_job
 
 st.set_page_config(page_title="Job Application Assistant")
 st.title("Job Application Assistant")
+
+
+def check_password():
+    """Ask for a password only when APP_PASSWORD is set in Streamlit secrets."""
+    try:
+        password = st.secrets.get("APP_PASSWORD")
+    except FileNotFoundError:  # running locally without a secrets file
+        return
+    if not password or st.session_state.get("unlocked"):
+        return
+    entered = st.text_input("Password", type="password")
+    if entered and hmac.compare_digest(entered.encode(), str(password).encode()):
+        st.session_state.unlocked = True
+        st.rerun()
+    if entered:
+        st.error("Wrong password")
+    st.stop()
+
+
+check_password()
 
 
 @st.cache_resource
